@@ -30,17 +30,25 @@ async function initConfig() {
   }
 }
 
+let startedAppId = "";
+
 form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   showError("");
   showResult("");
   try {
     const cleanAppId = validateAppId(appIdInput.value);
-    ApiClay.start({
-      appId: cleanAppId,
-      appVersion: "1.0.0",
-      storage: "session",
-    });
+    if (startedAppId !== cleanAppId) {
+      if (startedAppId) {
+        ApiClay.stop();
+      }
+      ApiClay.start({
+        appId: cleanAppId,
+        appVersion: "1.0.0",
+        storage: "session",
+      });
+      startedAppId = cleanAppId;
+    }
     submitBtn.disabled = true;
     submitBtn.textContent = "Calling ApiClay...";
     const data = await ApiClay.call(routeInput.value, { q: queryInput.value });
@@ -55,6 +63,8 @@ form.addEventListener("submit", async (ev) => {
         showError(
           "Origin not allowed. Add this Repl's exact https:// URL at https://apiclay.com/dashboard/client-apps."
         );
+      } else if (err.code === "APP_PAUSED") {
+        showError("This Client App is currently paused by its owner.");
       } else {
         showError(`${err.code}: ${err.message}`);
       }
