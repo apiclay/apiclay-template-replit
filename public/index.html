@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ApiClay + Replit Client App Starter</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      main { max-width: 720px; margin: 0 auto; }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 20px;
+      }
+      label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 4px;
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+      }
+      button {
+        margin-top: 14px;
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .error {
+        margin-top: 12px;
+        padding: 10px;
+        border-radius: 8px;
+        background: #fef2f2;
+        color: #991b1b;
+        display: none;
+      }
+      pre {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 8px;
+        background: #0f172a;
+        color: #e2e8f0;
+        overflow-x: auto;
+        font-size: 12px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ApiClay Client App on Replit</h1>
+      <p>Calls ApiClay directly from the browser using <code>@apiclay/web</code> and a public App ID (<code>app_...</code>).</p>
+      <div class="card">
+        <form id="apiclay-form">
+          <label for="app-id">Public Client App ID</label>
+          <input id="app-id" type="text" placeholder="app_YOUR_WEB_APP_ID" />
+
+          <label for="route">Allowed Route (vendor/path)</label>
+          <input id="route" type="text" placeholder="vendor/search" />
+
+          <label for="query">Query (q)</label>
+          <input id="query" type="text" value="coffee" />
+
+          <button id="submit-btn" type="submit">Call ApiClay Route</button>
+        </form>
+        <div id="error-box" class="error" role="alert"></div>
+        <pre id="result-box"></pre>
+      </div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

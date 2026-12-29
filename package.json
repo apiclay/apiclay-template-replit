@@ -1,0 +1,39 @@
+{
+  "name": "apiclay-replit-starter",
+  "version": "1.0.0",
+  "description": "Replit Node.js and browser ESM starter template for ApiClay Client Apps (@apiclay/web), with zero build step and built-in secret-leak guards.",
+  "author": {
+    "name": "ApiClay Team",
+    "email": "hello@apiclay.com",
+    "url": "https://apiclay.com"
+  },
+  "homepage": "https://apiclay.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apiclay/apiclay-template-replit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/apiclay/apiclay-template-replit/issues",
+    "email": "hello@apiclay.com"
+  },
+  "keywords": [
+    "apiclay",
+    "replit",
+    "nodejs",
+    "client-apps",
+    "rest-api",
+    "mcp",
+    "starter-template"
+  ],
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@apiclay/web": "^1.0.3"
+  }
+}
