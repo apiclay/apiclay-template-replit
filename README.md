@@ -6,7 +6,7 @@ Run and deploy an ApiClay-powered web app on Replit with zero build step, servin
 
 This starter pairs a zero-dependency Node.js static server ([`server.js`](server.js)) and a pre-configured [`.replit`](.replit) manifest with ApiClay's browser SDK (`@apiclay/web`). End users call permitted ApiClay API routes straight from the browser using a public `app_...` App ID, without writing custom proxy endpoints or risking exposed API keys.
 
-- **One platform for 1,500+ APIs:** Wire any route in your Client App permission group straight into [`public/app.js`](public/app.js).
+- **One platform for every API:** Wire any route in your Client App permission group straight into [`public/app.js`](public/app.js).
 - **Zero bundler required:** `server.js` serves `node_modules/@apiclay/web/index.js` directly as a browser ES module at `/vendor/apiclay-web.js`.
 - **Automatic refunds on failed calls:** Upstream errors refund automatically to the app owner's ApiClay account.
 - **Refuses leaked secret keys at startup:** `server.js` exits with an error if an `apiclay_*` secret API key is accidentally placed in `APICLAY_APP_ID`.

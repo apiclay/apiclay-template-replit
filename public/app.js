@@ -1,5 +1,7 @@
 import { ApiClay, ApiClayError, validateAppId } from "/vendor/apiclay-web.js";
 
+const SAMPLE_APP_ID = "app_YOUR_WEB_APP_ID"; // the value in .env.example
+
 const form = document.getElementById("apiclay-form");
 const appIdInput = document.getElementById("app-id");
 const routeInput = document.getElementById("route");
@@ -36,6 +38,11 @@ form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   showError("");
   showResult("");
+  const typedAppId = appIdInput.value.trim();
+  if (!typedAppId || typedAppId === SAMPLE_APP_ID) {
+    showError("Paste your App ID. You can copy it from https://apiclay.com/dashboard/client-apps.");
+    return;
+  }
   try {
     const cleanAppId = validateAppId(appIdInput.value);
     if (startedAppId !== cleanAppId) {
